@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ifs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="ifs.xsd">
+  <shapes>
+    <shape id="triangle" d="M 0 1 L -0.866025404 -0.5 0.866025404 -0.5 z"/>
+    <shape id="square" d="M 0.707106781187 0.707106781187 L -0.707106781187 0.707106781187 -0.707106781187 -0.707106781187 0.707106781187 -0.707106781187 z"/>
+    <shape id="pentagon" d="M 0 1 L -0.951056516295 0.309016994375 -0.587785252292 -0.809016994375 0.587785252292 -0.809016994375 0.951056516295 0.309016994375 z"/>
+    <shape id="isosceles_triangle" d="M -1 0 L 0 1 1 0 z"/>
+  </shapes>
+
+  <transformsets>
+    <transformset id="spiral-triangle">
+      <transform><identity/></transform>
+      <transform>
+        <compose>
+          <scale sx="0.652703644666" sy="0.652703644666"/>
+          <rotate angle="20" cx="0" cy="0"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <transformset id="spiral-square">
+      <transform><identity/></transform>
+      <transform>
+        <compose>
+          <scale sx="0.78020600871" sy="0.78020600871"/>
+          <rotate angle="20" cx="0" cy="0"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <transformset id="spiral-pentagon">
+      <transform><identity/></transform>
+      <transform>
+        <compose>
+          <scale sx="0.841619922851" sy="0.841619922851"/>
+          <rotate angle="20" cx="0" cy="0"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <transformset id="sierpinski-triangle">
+      <!-- t1-->
+      <transform>
+        <compose>
+          <translate tx="0" ty="0.5"/>
+          <scale sx="0.5" sy="0.5"/>
+        </compose>
+      </transform>
+      <!-- t2-->
+      <transform>
+        <compose>
+          <translate tx="0.433012701892" ty="-0.25"/>
+          <scale sx="0.5" sy="0.5"/>
+        </compose>
+      </transform>
+      <!-- t3-->
+      <transform>
+        <compose>
+          <translate tx="-0.433012701892" ty="-0.25"/>
+          <scale sx="0.5" sy="0.5"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <!-- Normalement il doit y avoir 8 transformations-->
+    <transformset id="sierpinski-carpet">
+      <!-- -1 0 -->
+      <transform>
+        <compose>
+          <translate tx="-0.471404520791" ty="-0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- -1 0 -->
+      <transform>
+        <compose>
+          <translate tx="-0.471404520791" ty="0"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- -1 1-->
+      <transform>
+        <compose>
+          <translate tx="-0.471404520791" ty="0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- 0 -1-->
+      <transform>
+        <compose>
+          <translate tx="0" ty="-0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- 0 1-->
+      <transform>
+        <compose>
+          <translate tx="0" ty="0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- 1 -1-->
+      <transform>
+        <compose>
+          <translate tx="0.471404520791" ty="-0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- 1 0-->
+      <transform>
+        <compose>
+          <translate tx="0.471404520791" ty="0"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+      <!-- 1 1-->
+      <transform>
+        <compose>
+          <translate tx="0.471404520791" ty="0.471404520791"/>
+          <scale sx="0.333333333333" sy="0.333333333333"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <transformset id="sierpinski-pentagon">
+      <!-- t1-->
+      <transform>
+        <compose>
+          <translate tx="0" ty="0.61803398875"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t2-->
+      <transform>
+        <compose>
+          <translate tx="0.587785252292" ty="0.190983005625"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t3-->
+      <transform>
+        <compose>
+          <translate tx="-0.587785252292" ty="0.190983005625"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t4-->
+      <transform>
+        <compose>
+          <translate tx="0.363271264003" ty="-0.5"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t5-->
+      <transform>
+        <compose>
+          <translate tx="-0.363271264003" ty="-0.5"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+    </transformset>
+
+    <transformset id="sierpinski-pentagon-id">
+      <transform><identity/></transform>
+      <!-- t1-->
+      <transform>
+        <compose>
+          <translate tx="0" ty="0.61803398875"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t2-->
+      <transform>
+        <compose>
+          <translate tx="0.587785252292" ty="0.190983005625"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t3-->
+      <transform>
+        <compose>
+          <translate tx="-0.587785252292" ty="0.190983005625"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t4-->
+      <transform>
+        <compose>
+          <translate tx="0.363271264003" ty="-0.5"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+      <!-- t5-->
+      <transform>
+        <compose>
+          <translate tx="-0.363271264003" ty="-0.5"/>
+          <scale sx="0.38196601125" sy="0.38196601125"/>
+        </compose>
+      </transform>
+    </transformset>
+
+  </transformsets>
+</ifs>

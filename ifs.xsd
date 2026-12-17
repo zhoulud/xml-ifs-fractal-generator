@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="ifs">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="shapes" type="ShapesType"/>
+        <xsd:element name="transformsets" type="TransformsetsType"/>
+      </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:key name="shapeKey">
+      <xsd:selector xpath="shapes/shape"/>
+      <xsd:field    xpath="@id"/>
+    </xsd:key>
+
+    <xsd:key name="transformsetKey">
+      <xsd:selector xpath="transformsets/transformset"/>
+      <xsd:field    xpath="@id"/>
+    </xsd:key>
+  </xsd:element>
+
+  <xsd:complexType name="ShapesType">
+    <xsd:sequence>
+      <xsd:element name="shape" type="ShapeType" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="ShapeType">
+    <xsd:attribute name="id" type="xsd:ID" use="required"/>
+    <xsd:attribute name="d"  type="SvgPathDataType" use="required"/>
+  </xsd:complexType>
+
+  <xsd:simpleType name="SvgPathDataType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[M](\s+-?[0-9]+(\.[0-9]+)?){2}(\s+[L](\s+-?[0-9]+(\.[0-9]+)?)+)?(\s+[z])?"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="TransformsetsType">
+    <xsd:sequence>
+      <xsd:element name="transformset" type="TransformsetType" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="TransformsetType">
+    <xsd:sequence>
+      <xsd:element name="transform" type="TransformType" minOccurs="1" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute name="id" type="xsd:ID" use="required"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="TransformType">
+    <xsd:choice>
+      <xsd:element name="identity" type="EmptyType"/>
+      <xsd:element name="translate" type="TranslateType"/>
+      <xsd:element name="scale"     type="ScaleType"/>
+      <xsd:element name="rotate"    type="RotateType"/>
+      <xsd:element name="matrix"    type="MatrixType"/>
+      <xsd:element name="compose"   type="ComposeType"/>
+    </xsd:choice>
+  </xsd:complexType>
+
+  <xsd:complexType name="EmptyType"/>
+
+  <xsd:complexType name="TranslateType">
+    <xsd:attribute name="tx" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="ty" type="xsd:decimal" use="required"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="ScaleType">
+    <xsd:attribute name="sx" type="PositiveDecimalType" use="required"/>
+    <xsd:attribute name="sy" type="PositiveDecimalType" use="required"/>
+  </xsd:complexType>
+
+  <xsd:simpleType name="PositiveDecimalType">
+    <xsd:restriction base="xsd:decimal">
+      <xsd:minExclusive value="0"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="RotateType">
+    <xsd:attribute name="angle" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:decimal">
+          <xsd:minExclusive value="-360"/>
+          <xsd:maxExclusive value="360"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="cx" type="xsd:decimal" default="0"/>
+    <xsd:attribute name="cy" type="xsd:decimal" default="0"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="MatrixType">
+    <xsd:attribute name="a" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="b" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="c" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="d" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="e" type="xsd:decimal" use="required"/>
+    <xsd:attribute name="f" type="xsd:decimal" use="required"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="ComposeType">
+    <xsd:choice minOccurs="2" maxOccurs="unbounded">
+      <xsd:element name="identity"  type="EmptyType"/>
+      <xsd:element name="translate" type="TranslateType"/>
+      <xsd:element name="scale"     type="ScaleType"/>
+      <xsd:element name="rotate"    type="RotateType"/>
+      <xsd:element name="matrix"    type="MatrixType"/>
+    </xsd:choice>
+  </xsd:complexType>
+</xsd:schema>
